@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusFind | Lost & Found</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background effects -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="#home" class="brand" aria-label="CampusFind home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-name">Campus<span>Find</span></span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- THEME SELECTOR -->
+<div class="theme-selector">
+
+    <button id="themeBtn" class="theme-button" type="button">
+        🎨
+    </button>
+
+    <div class="theme-dropdown" id="themeDropdown">
+
+        <button class="theme-option" data-theme="dark">
+            🌙 Dark
+        </button>
+
+        <button class="theme-option" data-theme="light">
+            ☀️ Light
+        </button>
+
+        <button class="theme-option" data-theme="blue">
+            💙 Blue
+        </button>
+
+        <button class="theme-option" data-theme="purple">
+            💜 Purple
+        </button>
+
+        <button class="theme-option" data-theme="gold">
+            ✨ Gold
+        </button>
+    
+    </div>
+
+</div>
+
+
+    <button class="notification-button" id="notificationBtn">
+        🔔
+        <span id="notificationCount">0</span>
+    </button>
+
+    <button type="button" class="nav-dashboard" id="navDashboardButton">
+    My Dashboard
+</button>
+
+    <button type="button" class="nav-login" id="navLoginButton">
+        Login
+    </button>
+
+    <a href="#report" class="nav-button">
+        + Report an Item
+    </a>
+   
+
+<!-- NOTIFICATION PANEL -->
+<div class="notification-panel" id="notificationPanel">
+
+    <div class="notification-header">
+
+        <h3>Notifications</h3>
+
+        <div class="notification-actions">
+
+            <button id="markAllRead">
+                Mark All as Read
+            </button>
+
+            <button id="clearNotifications">
+                Clear All
+            </button>
+
+            <button id="closeNotifications">
+                &times;
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="notificationList">
+        <p>No notifications yet.</p>
+    </div>
+
+</div>
+
+    </div>
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#items">Browse Items</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero" id="home">
+            
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    YOUR CAMPUS LOST & FOUND PLATFORM
+                </div>
+
+                <h1>
+                    Lost something?<br>
+                    <span>Let's find it.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Your lost belongings deserve a second chance.
+                    Connect with your campus community and
+                    reunite with what matters.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#items" class="primary-button">
+                        Explore Items <span>→</span>
+                    </a>
+
+                    <a href="#report" class="secondary-button">
+                        Report Lost Item
+                    </a>
+                </div>
+
+                <div class="trust-text">
+                    <span>✦</span> Built for students, powered by community.
+                </div>
+
+            </div>
+
+            <!-- Hero visual -->
+            <div class="hero-visual">
+
+                <div class="floating-card card-top">
+                    <span class="floating-icon">✓</span>
+                    <div>
+                        <strong>Found something?</strong>
+                        <small>Help someone find it</small>
+                    </div>
+                </div>
+
+                <div class="hero-circle">
+                    <div class="hero-inner-circle">
+                        
+                        <span class="hero-circle-text">Find what<br>you've lost.</span>
+                    </div>
+                </div>
+
+                <div class="floating-card card-bottom">
+                    <span class="floating-icon purple">✦</span>
+                    <div>
+                        <strong>One campus.</strong>
+                        <small>One connected community.</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-section" id="about">
+
+            <div class="stat">
+                <h2>01</h2>
+                <p>One Campus Community</p>
+            </div>
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Browse Anytime</p>
+            </div>
+
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Community Focused</p>
+            </div>
+
+            <div class="stat">
+                <h2>∞</h2>
+                <p>Possibilities to Reconnect</p>
+            </div>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="items-section" id="items">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">DISCOVER</span>
+                    <h2>Find what you're <span>looking for.</span></h2>
+                    <p>Search through items reported by your campus community.</p>
+                </div>
+
+            </div>
+
+
+            <div class="search-container">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search for a phone, wallet, ID card..."
+                >
+
+                <button id="searchButton">Search</button>
+
+            </div>
+
+
+            <!-- Categories -->
+            <div class="categories" id="categories">
+
+                <button class="category-btn active" data-category="All">
+                    All Items
+                </button>
+
+                <button class="category-btn" data-category="Electronics">
+                    💻 Electronics
+                </button>
+
+                <button class="category-btn" data-category="Accessories">
+                    🎒 Accessories
+                </button>
+
+                <button class="category-btn" data-category="Documents">
+                    📄 Documents
+                </button>
+
+                <button class="category-btn" data-category="Other">
+                    📦 Other
+                </button>
+
+            </div>
+
+
+            <!-- Item Cards -->
+            <div class="items-grid" id="itemsGrid">
+
+                <!-- JavaScript will display items here -->
+
+            </div>
+
+            <p class="empty-message" id="emptyMessage">
+                No matching items found. Try another search.
+            </p>
+
+        </section>
+
+
+        
+<!-- REPORT CTA -->
+<section class="report-section" id="report">
+
+    <div>
+        <span class="section-label">BE A PART OF THE COMMUNITY</span>
+
+        <h2>
+            Found something?<br>
+            <span>Make someone's day.</span>
+        </h2>
+
+        <p>
+            Help fellow students recover their belongings.
+            Every small action makes a difference.
+        </p>
+    </div>
+
+    <div class="report-actions">
+        <button class="report-button" id="openLostForm">
+            Report Lost Item →
+        </button>
+
+        <button class="report-button found-button" id="openFoundForm">
+            Report Found Item →
+        </button>
+    </div>
+
+</section>
+
+
+<!-- REPORT FORM MODAL -->
+<div class="modal-overlay" id="reportModal">
+
+    <div class="report-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-label">CAMPUSFIND COMMUNITY</span>
+                <h2 id="formTitle">Report an Item</h2>
+                <p>Share the details to help reconnect belongings.</p>
+            </div>
+
+            <button class="close-modal" id="closeModal" aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- Lost / Found Tabs -->
+        <div class="form-tabs">
+
+            <button type="button" class="form-tab active" data-type="Lost">
+                I Lost Something
+            </button>
+
+            <button type="button" class="form-tab" data-type="Found">
+                I Found Something
+            </button>
+
+        </div>
+
+
+        <form id="reportForm">
+
+            <input type="hidden" id="itemType" value="Lost">
+
+            <div class="form-group">
+
+                <label for="itemName">Item Name *</label>
+
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Example: Wireless Headphones"
+                    maxlength="60"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="itemCategory">Category *</label>
+
+                    <select id="itemCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Documents">Documents</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="itemDate">Date *</label>
+
+                    <input
+                        type="date"
+                        id="itemDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="itemLocation">Location *</label>
+
+                <input
+                    type="text"
+                    id="itemLocation"
+                    placeholder="Example: College Library"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="itemDescription">Description *</label>
+
+                <textarea
+                    id="itemDescription"
+                    placeholder="Describe the item and any useful identifying details..."
+                    maxlength="500"
+                    rows="4"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="itemImage">Upload Item Image (Optional)</label>
+
+                <input
+                    type="file"
+                    id="itemImage"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <small class="form-hint">
+                    JPG, PNG or WebP. Maximum size: 1 MB.
+                </small>
+
+                <div class="image-preview" id="imagePreview">
+                    <img id="previewImage" alt="Selected item preview">
+                </div>
+
+            </div>
+
+
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <button type="submit" class="submit-report">
+                Submit Report →
+            </button>
+
+            <p class="privacy-note">
+                Don't include passwords, private identification numbers
+                or sensitive personal information in your description.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#" class="logo">
+            Campus<span>Find.</span>
+        </a>
+
+        <p>Making campus life a little easier, one reunion at a time.</p>
+
+        <p class="copyright">
+            © 2026 CampusFind. Built for the campus community.
+        </p>
+
+    </footer>
+
+
+<!-- ITEM DETAILS POPUP -->
+<div class="item-modal" id="itemModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeItemDetailsModal">
+            &times;
+        </button>
+
+        <div class="modal-image">
+            <img id="modalItemImage"
+                 src=""
+                 alt="Lost or found item">
+        </div>
+
+        <div class="modal-details">
+
+            <span class="item-status" id="modalStatus">
+                FOUND
+            </span>
+
+            <h2 id="modalItemName">Item Name</h2>
+
+            <p id="modalDescription">
+                Item description will appear here.
+            </p>
+
+            <div class="item-info">
+                <p>
+                    <strong>Category:</strong>
+                    <span id="modalCategory"></span>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    <span id="modalLocation"></span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <span id="modalDate"></span>
+                </p>
+            </div>
+
+            
+<button class="claim-btn" id="claimItemBtn" type="button">
+    Claim / Recover Item
+</button>
+
+
+<form id="claimForm" hidden>
+    <h3>Submit a Claim Request</h3>
+
+    
+    <div class="form-group">
+        <label for="claimReason">Why is this item yours? *</label>
+        <textarea
+            id="claimReason"
+            placeholder="Describe the item to prove it belongs to you"
+            maxlength="500"
+            required
+        ></textarea>
+    </div>
+
+    <p id="claimMessage" role="status"></p>
+
+    <button type="submit" class="claim-btn">
+        Submit Claim Request
+    </button>
+</form>
+
+
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MY REPORTS DASHBOARD -->
+
+<!-- STUDENT DASHBOARD -->
+<section class="my-reports-section" id="myReports">
+
+    <!-- DASHBOARD SIDEBAR OVERLAY -->
+    <div class="dashboard-sidebar-overlay" id="dashboardSidebarOverlay"></div>
+
+    <!-- DASHBOARD SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+        <div class="sidebar-header">
+            <div>
+                <span class="section-label">CAMPUSFIND</span>
+                <h2>Student Panel</h2>
+            </div>
+
+            <button type="button" id="closeDashboardSidebar"
+                    aria-label="Close dashboard sidebar">
+                &times;
+            </button>
+        </div>
+
+        <div class="sidebar-student-info">
+            <div class="sidebar-avatar">👤</div>
+            <div>
+                <h3 id="sidebarStudentName">Student</h3>
+                <p id="sidebarStudentUSN">Student Account</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <button type="button" class="sidebar-link active"
+                    data-dashboard-tab="reportsTab">
+                <span>▦</span> Dashboard Overview
+            </button>
+
+            <button type="button" class="sidebar-link"
+                    data-dashboard-tab="reportsTab">
+                <span>📋</span> My Reports
+            </button>
+
+            <button type="button" class="sidebar-link"
+                    data-dashboard-tab="claimsTab"
+                    data-dashboard-section="myClaimsGrid">
+                <span>📨</span> My Claims
+            </button>
+
+            <button type="button" class="sidebar-link"
+        data-dashboard-tab="receivedClaimsTab">
+    <span>📥</span> Claims Received
+</button>
+
+           <button type="button" class="sidebar-link"
+        id="sidebarProfileButton"
+        data-dashboard-tab="profileTab">
+    <span>👤</span> My Profile
+</button>
+
+            <button type="button" class="sidebar-link"
+                    id="sidebarPasswordButton">
+                <span>🔒</span> Change Password
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" id="sidebarLogoutButton">
+                <span>↪</span> Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- DASHBOARD MAIN CONTENT -->
+    <div class="dashboard-main-content">
+
+        <div class="student-dashboard-header">
+
+            <div>
+                <h2 id="dashboardStudentName">
+                    Welcome, Student!
+                </h2>
+
+                <p id="dashboardStudentUSN">
+                    Your student account
+                </p>
+            </div>
+
+            <div class="dashboard-header-actions">
+
+                <button type="button" id="openDashboardSidebar">
+                    ☰ Dashboard Menu
+                </button>
+
+                <button type="button" id="viewProfileButton">
+                    👤 View Profile
+                </button>
+
+                <button type="button" id="logoutButton">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="section-heading">
+            <h2>My Dashboard</h2>
+            <p>Track your reported items and claim requests.</p>
+        </div>
+
+
+        <!-- MY REPORTS -->
+        <div class="dashboard-content active" id="reportsTab">
+
+            <div class="dashboard-block">
+                <h3>My Reported Items</h3>
+                <div id="myReportsGrid" class="items-grid"></div>
+            </div>
+
+        </div>
+
+        <!-- MY CLAIMS AND RECEIVED CLAIMS -->
+        <!-- MY CLAIMS -->
+<div class="dashboard-content" id="claimsTab">
+
+    <div class="dashboard-block">
+        <h3>My Claim Requests</h3>
+        <div id="myClaimsGrid" class="items-grid"></div>
+    </div>
+
+</div>
+
+<!-- CLAIMS RECEIVED -->
+<div class="dashboard-content" id="receivedClaimsTab">
+
+    <div class="dashboard-block">
+        <h3>Claims Received on My Reports</h3>
+        <div id="receivedClaimsGrid" class="items-grid"></div>
+    </div>
+
+</div>
+
+<!-- MY PROFILE -->
+<div class="dashboard-content" id="profileTab">
+
+    <div class="dashboard-block profile-page">
+
+        <h2>👤 My Student Profile</h2>
+        <p>View your CampusFind account information.</p>
+
+        <div class="profile-details">
+
+            <div class="profile-detail">
+                <span>Full Name</span>
+                <h3 id="dashboardProfileName">-</h3>
+            </div>
+
+            <div class="profile-detail">
+                <span>USN</span>
+                <h3 id="dashboardProfileUSN">-</h3>
+            </div>
+
+            <div class="profile-detail">
+                <span>Email Address</span>
+                <h3 id="dashboardProfileEmail">-</h3>
+            </div>
+
+            <div class="profile-detail">
+                <span>Account Created</span>
+                <h3 id="dashboardProfileCreated">-</h3>
+            </div>
+
+        </div>
+
+        <div class="profile-password-area">
+
+            <h3>🔒 Account Security</h3>
+
+            <button type="button" id="profileChangePasswordButton">
+                Change Password
+            </button>
+
+            <div id="profilePasswordSection" style="display:none;">
+
+                <input type="password" id="profileCurrentPassword"
+                    placeholder="Current Password">
+
+                <input type="password" id="profileNewPassword"
+                    placeholder="New Password">
+
+                <input type="password" id="profileConfirmPassword"
+                    placeholder="Confirm New Password">
+
+                <p id="profilePasswordMessage"></p>
+
+                <button type="button" id="profileSavePasswordButton">
+                    Update Password
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    </div>
+
+</section>
+
+
+<!-- STUDENT PROFILE MODAL -->
+<div class="auth-modal" id="profileModal">
+    <div class="auth-container">
+
+        <h2>👤 Student Profile</h2>
+
+        <p id="profileName"></p>
+        <p id="profileUSN"></p>
+        <p id="profileEmail"></p>
+        
+        <button type="button" id="changePasswordButton">
+    🔒 Change Password
+</button>
+
+        <div id="changePasswordSection" style="display: none;">
+
+    <h3>🔒 Change Password</h3>
+
+    <input
+        type="password"
+        id="currentPassword"
+        placeholder="Current Password"
+    >
+
+    <input
+        type="password"
+        id="newPassword"
+        placeholder="New Password"
+    >
+
+    <input
+        type="password"
+        id="confirmNewPassword"
+        placeholder="Confirm New Password"
+    >
+
+    <p id="passwordMessage"></p>
+
+    <button type="button" id="savePasswordButton">
+        Update Password
+    </button>
+
+</div>
+
+        <button type="button" id="closeProfileButton">
+            Close
+        </button>
+
+    </div>
+</div>
+
+
+<!-- AUTHENTICATION MODAL -->
+<div id="authModal" class="auth-modal" style="display: none;">
+    <div class="auth-container">
+        <button type="button" class="auth-close" id="closeAuthModal" aria-label="Close login">&times;</button>
+
+        <h2 id="authTitle">Student Login</h2>
+        <p id="authSubtitle">Login to your CampusFind account</p>
+
+        <form id="loginForm">
+            <input type="text" id="loginUSN" placeholder="Enter USN" required>
+            <input type="password" id="loginPassword" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <form id="registerForm" style="display: none;">
+            <input type="text" id="registerName" placeholder="Full Name" required>
+            <input type="text" id="registerUSN" placeholder="USN" required>
+            <input type="email" id="registerEmail" placeholder="Personal Email" required>
+            <input type="password" id="registerPassword" placeholder="Password (minimum 8 characters)" required minlength="8">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="authMessage"></p>
+
+        <p>
+            <span id="authSwitchText">Don't have an account?</span>
+            <button type="button" id="authSwitchButton">Register</button>
+        </p>
+
+    </div>
+</div>
+
+ <script src="script.js"></script>
+</body>
+</html>
