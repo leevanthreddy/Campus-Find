@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+
+    <div class="admin-sidebar">
+
+        <h2>CampusFind</h2>
+        <p>Admin Panel</p>
+
+        <nav>
+            <button onclick="showSection('overview')">
+                Dashboard
+            </button>
+
+            <button onclick="showSection('students')">
+                Students
+            </button>
+
+            <button onclick="showSection('items')">
+                Lost & Found Reports
+            </button>
+
+            <button onclick="showSection('claims')">
+                Claims
+            </button>
+        </nav>
+
+        <button id="logoutBtn">Logout</button>
+
+    </div>
+
+    <main class="admin-main">
+
+        <header>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome to CampusFind Administration</p>
+        </header>
+
+       
+<section id="overview" class="dashboard-section">
+
+    <h2>Dashboard Overview</h2>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Reports</h3>
+            <p id="totalItems">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Claims</h3>
+            <p id="totalClaims">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Claims</h3>
+            <p id="pendingClaims">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Recovered Claims</h3>
+            <p id="recoveredClaims">0</p>
+        </div>
+
+    </div>
+
+</section>
+ 
+
+        
+<section id="students" class="dashboard-section hidden">
+
+    <h2>Manage Students</h2>
+
+    <input
+        type="text"
+        id="studentSearch"
+        placeholder="Search by name, USN or email..."
+    >
+
+    <div class="table-container">
+
+        <table id="studentsTable">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>USN</th>
+                    <th>Email</th>
+                    <th>Registered On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentsTableBody">
+                <tr>
+                    <td colspan="5">Loading students...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+        
+<section id="items" class="dashboard-section hidden">
+
+    <h2>Manage Lost & Found Reports</h2>
+
+    <input
+        type="text"
+        id="itemSearch"
+        placeholder="Search by item name, category or location..."
+    >
+
+    <div class="table-container">
+
+        <table id="itemsTable">
+
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Reported By</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="itemsTableBody">
+                <tr>
+                    <td colspan="7">Loading reports...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<section id="items" class="dashboard-section hidden">
+
+    <h2>Manage Lost & Found Reports</h2>
+
+    <input
+        type="text"
+        id="itemSearch"
+        placeholder="Search by item name, category or location..."
+    >
+
+    <div class="table-container">
+
+        <table id="itemsTable">
+
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Reported By</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="itemsTableBody">
+                <tr>
+                    <td colspan="6">Loading reports...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+     
+<section id="claims" class="dashboard-section hidden">
+
+    <h2>Manage Claims</h2>
+
+    <select id="claimStatusFilter">
+
+    <option value="All">All Claims</option>
+    <option value="Pending">Pending</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Rejected">Rejected</option>
+    <option value="Recovered">Recovered</option>
+
+</select>
+
+    <input
+        type="text"
+        id="claimSearch"
+        placeholder="Search by item name, student name or status..."
+    >
+
+    <div class="table-container">
+
+        <table id="claimsTable">
+
+            <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Item Name</th>
+                    <th>Student Name</th>
+                    <th>Reason</th>
+                    <th>Date Submitted</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="claimsTableBody">
+                <tr>
+                    <td colspan="6">Loading claims...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+   
+        
+
+    </main>
+
+    <script src="admin-dashboard.js"></script>
+
+</body>
+</html>
